@@ -443,7 +443,30 @@
   }
 
   /* ================================================
-     13. INIT
+     13. RIPPLE CLICK EFFECT
+  ================================================ */
+  function initRipple() {
+    const targets = document.querySelectorAll('.btn, .nav-cta, .contact-channel');
+    if (!targets.length) return;
+
+    targets.forEach((el) => {
+      el.addEventListener('click', (e) => {
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+        ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+        el.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+      });
+    });
+  }
+
+  /* ================================================
+     14. INIT
   ================================================ */
   function init() {
     initHeroWords();
@@ -460,6 +483,7 @@
     initCardTilt();
     initMagneticButtons();
     initTimelineRail();
+    initRipple();
   }
 
   if (document.readyState === 'loading') {
